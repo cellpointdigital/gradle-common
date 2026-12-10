@@ -247,7 +247,7 @@ You can debug gradle scripts with the following command:
 
 ### Edit the scripts
 
-In order to resolve all gradle classes while you are editing the scripts, you need to add the `gradle-api-8.14.jar` to 
-the External Libraries of IntelliJ-IDEA project. For that I just bind the jar file to the project 
-from LOCAL gradle cache - `$PWD/.gradle/caches/8.12/generated-gradle-jars/gradle-api-8.14.jar`. 
+In order to resolve all Gradle classes while you are editing the scripts, you need to add the `gradle-api-X.YZ.jar` to 
+the External Libraries of IntelliJ-IDEA project. For that I just bind the jar file to the project from 
+LOCAL Gradle cache - `~/.gradle/caches/X.YZ/generated-gradle-jars/gradle-api-X.YZ.jar`. 
 

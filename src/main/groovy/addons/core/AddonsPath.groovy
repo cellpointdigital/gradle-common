@@ -16,13 +16,20 @@ class AddonsPath {
             return configured.toString()
         }
 
-        IncludedBuild addonsBuild = project.gradle.includedBuilds.find { IncludedBuild build ->
-            build.projectDir == new File(project.rootDir, 'addons')
-        } ?: project.gradle.includedBuilds.find { IncludedBuild build ->
-            build.projectDir.name == 'addons'
-        }
+        def includedBuilds = project.gradle.includedBuilds
+
+        def addonsBuild = includedBuilds.find { build -> build.projectDir == new File(project.rootDir, 'addons') }
+                ?:
+                includedBuilds.find { build -> build.projectDir.name == 'addons' }
+                ?:
+                includedBuilds.find { build ->
+                    // Composite build: checkout root is included via includeBuild('..')
+                    // and contains the addons scripts in its src directory.
+                    project.rootDir.parentFile != null && build.projectDir.canonicalFile == project.rootDir.parentFile.canonicalFile
+                };
 
         def addonsDir = addonsBuild?.projectDir ?: new File(project.rootDir, 'addons')
+
         return new File(addonsDir, 'src').absolutePath
     }
 
