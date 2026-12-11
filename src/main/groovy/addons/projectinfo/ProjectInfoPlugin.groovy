@@ -12,8 +12,10 @@ class ProjectInfoPlugin extends AddonsPlugin {
 
     @Override
     protected void applyTo(Project project) {
-        println "Project: ${project.name}"
-        println "  Version: ${project.version}"
-        println "  ProjectDir: ${project.projectDir}"
+        project.afterEvaluate {
+            println "Project: ${project.name}"
+            println "  Version: ${project.version}"
+            println "  ProjectDir: ${project.projectDir}"
+        }
     }
 }
