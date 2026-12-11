@@ -10,12 +10,18 @@ import org.gradle.api.Project
 
 class ProjectInfoPlugin extends AddonsPlugin {
 
+    private static void printInfo(Project project) {
+        println "Project: ${project.name}"
+        println "  Version: ${project.version}"
+        println "  ProjectDir: ${project.projectDir}"
+    }
+
     @Override
     protected void applyTo(Project project) {
-        project.afterEvaluate {
-            println "Project: ${project.name}"
-            println "  Version: ${project.version}"
-            println "  ProjectDir: ${project.projectDir}"
+        if (project.state.executed) {
+            printInfo(project)
+        } else {
+            project.afterEvaluate { printInfo(it) }
         }
     }
 }
